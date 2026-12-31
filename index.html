@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gencay Deniz</title>
+  <meta name="description" content="Gencay Deniz builds integration platforms, traceability systems and software teams. IT Enterprise Architect in Kocaeli, Turkey.">
+  <link rel="canonical" href="https://gencaydeniz.com/">
+  <meta property="og:title" content="Gencay Deniz">
+  <meta property="og:description" content="I build things. Seen from above, this town is a working QR code.">
+  <meta property="og:image" content="https://gencaydeniz.com/imgs/town.png">
+  <meta property="og:url" content="https://gencaydeniz.com/">
+  <link rel="icon" href="imgs/favicon.ico">
+  <script>
+    /* Day or night, before the first paint */
+    (() => { let t; try { t = localStorage.getItem('gd-time'); } catch {}
+      document.documentElement.dataset.time = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>figure { display: none; }</style></noscript>
+</head>
+<body>
+<main>
+
+  <div class="hero">
+    <div class="top">
+      <h1>Gencay Deniz</h1>
+      <p class="lead">I build things.</p>
+    </div>
+
+    <figure>
+      <canvas class="town" role="img" aria-label="A small town drawn from a QR code. Three corners have finished landmarks. The fourth corner is still a plan, with a small figure in red working on it."></canvas>
+      <span class="tag back" aria-hidden="true">The lab</span>
+      <span class="tag right" aria-hidden="true">The campus</span>
+      <span class="tag left" aria-hidden="true">The team</span>
+      <figcaption>
+        <p>Seen from above, this town is a working QR code.</p>
+        <button type="button" data-view>Look from above</button>
+        <button type="button" data-lights>Lights on</button>
+      </figcaption>
+    </figure>
+
+    <div class="about">
+      <p>Integration platforms that handle millions of records, traceability on running production lines, and the software team that keeps them alive.</p>
+      <p>I love understanding how things work and making them better, somewhere between software, hardware and systems. I try to do my best, knowing that the greatest perfection is imperfection.</p>
+      <ul class="links">
+        <li><a href="mailto:zinedyacneg@gmail.com">Email</a></li>
+        <li><a href="https://linkedin.com/in/gencaydeniz">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=RQY4tAcAAAAJ&amp;hl=en">Google Scholar</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="row">
+    <h2>Built from zero</h2>
+    <div>
+      <p>A QR code needs three big squares to find its position. I have three too.</p>
+      <ul class="corners">
+        <li>
+          <h3>The lab</h3>
+          <p>A human-computer interaction lab I helped set up as a research assistant. Four papers on mobile interfaces and how people use them.</p>
+        </li>
+        <li>
+          <h3>The campus</h3>
+          <p>The whole IT infrastructure of a school campus with more than 500 users.</p>
+        </li>
+        <li>
+          <h3>The team</h3>
+          <p>A software team that builds and maintains its own systems for the production lines.</p>
+        </li>
+        <li class="open">
+          <h3>The fourth corner</h3>
+          <p>It never gets a big square. Mine is still a plan, and the small one in red is me, working on it.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Now</h2>
+    <div>
+      <p>I work at Arçelik-LG, the joint venture of Arçelik and LG Electronics, as Technical Leader and IT Enterprise Architect.</p>
+      <p>We built traceability that runs on high-speed production lines with an error rate under 0.5%. I led the integration architecture for S/4HANA and brought in a new MES while the lines kept running. It was like changing the engine mid-flight.</p>
+      <p>These days I work on AI for production: computer vision, predictive maintenance and GenAI.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Research</h2>
+    <div>
+      <ul class="papers">
+        <li><strong>A comparison of mobile form controls for different tasks</strong><span>Computer Standards &amp; Interfaces, 2019</span></li>
+        <li><strong>Comparison of Mobile Input Methods</strong><span>International Conference on Design, UX &amp; Usability, 2016</span></li>
+      </ul>
+      <p style="margin-top:1.2rem"><a href="https://scholar.google.com/citations?user=RQY4tAcAAAAJ&amp;hl=en">All publications</a></p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Education</h2>
+    <ul class="papers">
+      <li><strong>M.Sc. Computer Engineering</strong><span>Kocaeli University, 2014 to 2017</span></li>
+      <li><strong>B.Sc. Computer Engineering</strong><span>Istanbul Commerce University, 2008 to 2013</span></li>
+    </ul>
+  </section>
+
+</main>
+<footer>Kocaeli, Turkey. Updated January 2027.</footer>
+
+<script src="town.js"></script>
+<script>startPage({ from: 1, to: 1 });</script>
+</body>
+</html>
