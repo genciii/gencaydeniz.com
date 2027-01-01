@@ -2,54 +2,283 @@
 <!-- The address of this page is tattooed on my arm. Never rename or move this file. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>You scanned my arm!</title>
-  <meta name="description" content="The page behind the QR code on my forearm.">
-  <link rel="canonical" href="https://gencaydeniz.com/qr.html">
-  <meta property="og:title" content="You scanned my arm!">
-  <meta property="og:description" content="The page behind the QR code on my forearm.">
-  <meta property="og:url" content="https://gencaydeniz.com/qr.html">
-  <meta property="og:image" content="https://gencaydeniz.com/imgs/preview.jpg">
-  <link rel="icon" href="imgs/favicon.ico">
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next-tr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="time.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You scanned my arm</title>
+<meta name="description" content="The page behind the QR code on my left arm.">
+<link rel="canonical" href="https://gencaydeniz.com/qr.html">
+<meta property="og:title" content="You scanned my arm">
+<meta property="og:description" content="The page behind the QR code on my left arm.">
+<meta property="og:url" content="https://gencaydeniz.com/qr.html">
+<meta property="og:image" content="https://gencaydeniz.com/imgs/arm-preview.png">
+<link rel="icon" href="imgs/favicon.ico">
+<link rel="stylesheet" href="style.css?v=9">
+<script src="colors.js?v=9"></script>
+<style>
+  /* Level 2 */
+  .board { --down: 9.6rem } .board i { position: absolute; line-height: 1.25 }
+  .beads { right: 0; top: 103%; width: 43% } .mirror { left: 0; top: 103%; width: 51%; text-align: right; transform: scaleX(-1) } .board.hand { margin-bottom: 5.4rem }
+  @media (min-width: 740px) { .beads { left: 57%; top: 99% } .mirror { top: 99%; width: 55% } .board.hand { margin-bottom: 2.6rem } }
+
+  /* Fig. 1. The sheets are white and flip what lies below them, the same way the mask of the code does. Two thin layers on top bring the colors back. */
+  .parts { --out: 1rem; list-style: none; margin: 0 0 0 calc(-1 * var(--out)) !important; padding: 0 0 0 var(--out) !important; max-width: none !important; position: relative; isolation: isolate; background: var(--base); clip-path: inset(1px) }
+  .parts::before, .parts::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--paper); mix-blend-mode: var(--mix) }
+  .parts::after { background: var(--ink); mix-blend-mode: var(--back) }
+  .parts li { --px: 1px; position: relative; display: grid; grid-template-columns: calc(132 * var(--px)) 1fr; gap: 0 1rem; align-items: center }
+  .parts p { margin: .5rem 0; max-width: 36rem }
+  .sheet { --n: 0; height: calc(66 * var(--px)); position: relative; z-index: 1; mix-blend-mode: difference; transition: transform 1.1s cubic-bezier(.5, 0, .3, 1) }
+  .sheet, .sheet::before { background: url(imgs/sheets.png) 0 calc(-66 * var(--n) * var(--px)) / calc(132 * var(--px)) auto; image-rendering: pixelated }
+  .sheet::before { content: ""; position: absolute; inset: 0; --n: 6; opacity: .3; transition: opacity .3s 1s }
+  li:nth-child(2) .sheet { --n: 1 } li:nth-child(3) .sheet { --n: 2 } li:nth-child(4) .sheet { --n: 3 } li:nth-child(5) .sheet { --n: 4 } li:nth-child(6) .sheet { --n: 5 }
+  .together .sheet::before { opacity: 0 }
+  .skin { height: calc(86 * var(--px)); position: relative }
+  .skin::before, .skin::after { content: ""; position: absolute; inset: 0; background-image: var(--skin); background-size: 100% 100%; image-rendering: pixelated }
+  .skin::before { filter: brightness(0) invert(1) } .skin::after { z-index: 2; mix-blend-mode: multiply }
+  .parts li::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(16 * var(--px)); width: calc(100 * var(--px)); background: repeating-linear-gradient(var(--pale) 0 2px, #0000 2px 8px) 0 0 / 2px 100% no-repeat, repeating-linear-gradient(var(--pale) 0 2px, #0000 2px 8px) 100% 0 / 2px 100% no-repeat }
+  .parts li:first-child::before { top: 50% } .parts li:last-child::before { bottom: calc(50% + 10 * var(--px)) }
+
+  /* Fig. 2 and 3 */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem }
+  .pair svg { display: block; width: 100%; height: auto; box-sizing: border-box; padding: 6%; background: var(--sheet); fill: var(--dots) }
+  .pair .q, #dark { fill: var(--cell) } .m { fill: none; stroke: var(--dots); stroke-width: .08 } .l { font-size: 1.8px; text-anchor: middle; pointer-events: none }
+  #map { cursor: pointer; touch-action: manipulation } #light { fill: var(--sheet) }
+  #red, #here { fill: none; stroke: var(--wrong); stroke-width: .2 } #here { stroke-width: .35 } .l .hot { font-weight: bold; font-size: 2.1px }
+  #line { white-space: nowrap } #line b { color: var(--red) }
+  table { font-size: clamp(.7rem, 4.1vw, 1rem); border-collapse: collapse; border: solid var(--ink); border-width: 2px 0; margin: 1.5rem 0 1rem; align-self: start } caption { text-align: left; padding-bottom: .5rem; font-size: 1rem } tbody tr:first-child > * { padding-top: .35em } tbody:last-child tr:last-child > * { padding-bottom: .35em }
+  .tall { grid-column: 2; grid-row: 1 / 3 }
+  .bits td { color: var(--zero) } .bits b, .bits .n { color: var(--ink) }
+  thead { border-bottom: 1px solid var(--ink) } th, td { padding: .1em .3em; text-align: center; font-weight: normal } th:first-child { padding-left: 0; text-align: left; white-space: nowrap } th[colspan] { text-align: center }
+  #word { width: min(6rem, 26vw) }
+
+  .view { display: grid; grid-template-columns: 99px 1fr; gap: 0 1.5rem; align-content: center } .view a:first-child { grid-row: 1 / 4 } .view p { margin: 0 0 .5rem }
+
+  @media (min-width: 46rem) {
+    .parts li { --px: 2px; grid-template-columns: 12rem 1fr; gap: 0; min-height: 6.3rem } .sheet, .skin { width: 264px; margin: -.8rem 0 -.8rem calc(6rem - 132px) } .parts li:last-child p { margin-left: 2.2rem } .skin { margin: 0 0 0 calc(6rem - 132px) }
+    .parts { --out: 2rem } .parts li::before { left: calc(6rem - 100px) } .view { grid-template-columns: 198px 1fr }
+  }
+  @media (max-width: 45.99rem) {
+    .pair { grid-template-columns: 1fr } .tall { grid-area: auto }
+  }
+  @media (prefers-reduced-motion: reduce) { .sheet, .sheet::before { transition: none } }
+  @media print { .parts::before, .parts::after { display: none } }
+</style>
 </head>
 <body>
-<main class="arm">
 
-  <a class="home" href="index.html"><img src="imgs/gd_logo.png" alt="" width="176" height="84">Gencay Deniz</a>
+<header>
+<div class="words">
+<h1 id="hello">You scanned my arm.</h1>
+<p class="claim">Congrats on finding this.</p>
+<p>When I got this tattoo, I had never seen anybody with a QR code that opens a real page. I am still a bit proud of that. I made the artist follow every line, because it had to scan.</p>
+</div>
 
-  <div class="hello">
-    <h1>You scanned my arm.</h1>
-    <p>The code is also a town, and you are looking at it from above.</p>
-  </div>
+<div class="board hand">
+<div class="pix arm" role="img" aria-label="My left arm with an open hand, in big pixels. A QR code is tattooed on the inner side, and I wear two bracelets, one with big dark beads and one cord. A raven sits on the arm and looks at the code."></div>
+<i class="beads">I almost always wear these two.</i>
+<i class="mirror">If you can read this, you will like the puzzle below.</i>
+</div>
 
-  <figure>
-    <div class="code">
-      <picture>
-        <source type="image/avif" srcset="imgs/town-720.avif 720w, imgs/town-1080.avif 1080w" sizes="(min-width: 62em) 42vw, 92vw">
-        <img src="imgs/town.jpg" width="900" height="900" alt="A town seen from straight above. The dark roofs are the cells of the QR code on my arm, the bright streets are the gaps.">
-      </picture>
-      <svg viewBox="-1.945 -1.945 28.889 28.889" aria-hidden="true"><path fill="#f3e4c4" d="M-3-3h32v32h-32z"/><path fill="#141b30" d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h5v1h-5zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h5v1h-5zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM11 7h2v1h-2zM14 7h3v1h-3zM0 8h4v1h-4zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h4v1h-4zM20 8h3v1h-3zM24 8h1v1h-1zM0 9h2v1h-2zM11 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM1 10h3v1h-3zM5 10h2v1h-2zM9 10h3v1h-3zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h3v1h-3zM1 11h2v1h-2zM5 11h1v1h-1zM9 11h2v1h-2zM13 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM0 12h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM9 12h7v1h-7zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM1 13h1v1h-1zM4 13h2v1h-2zM7 13h3v1h-3zM12 13h9v1h-9zM24 13h1v1h-1zM1 14h9v1h-9zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h2v1h-2zM10 15h2v1h-2zM14 15h4v1h-4zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM6 16h4v1h-4zM13 16h1v1h-1zM16 16h9v1h-9zM8 17h2v1h-2zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h5v1h-5zM0 19h1v1h-1zM6 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM12 20h1v1h-1zM16 20h5v1h-5zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM13 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM22 21h3v1h-3zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h6v1h-6zM16 22h8v1h-8zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h3v1h-3zM13 23h3v1h-3zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h8v1h-8z"/></svg>
-    </div>
-    <button type="button" id="view" hidden>Show the code</button>
-  </figure>
+<div class="under">
+<span>Level 2 of 3. My left arm.</span>
+<div class="colors" role="radiogroup" aria-labelledby="pick"><span id="pick">Colors:</span>
+<label><input type="radio" name="colors" id="day">Day</label>
+<label><input type="radio" name="colors" id="night">Night</label>
+<label><input type="radio" name="colors" id="green">Green</label>
+<label><input type="radio" name="colors" id="amber">Amber</label>
+</div>
+</div>
+</header>
 
-  <div class="thought">
-    <p>Congrats on finding this. Here's something to think about:</p>
-    <blockquote aria-live="polite"><p id="quote">The greatest perfection is imperfection.</p><footer id="author"><a href="https://en.wikipedia.org/wiki/Lucilio_Vanini">Lucilio Vanini</a></footer></blockquote>
-    <div id="more" hidden>
-      <progress id="seen" value="0" max="1" aria-label="Quotes you have seen"></progress>
-      <button type="button" id="next">Next quote</button>
-    </div>
-    <p class="rest">You know my arm now. <a href="index.html">Meet the rest of me</a>.</p>
-  </div>
+<main>
+<h2>The code in pieces</h2>
 
+<p>I like to take things apart to see how they work. So here is the code on my arm, sheet by sheet.</p>
+
+<ul class="parts" id="parts">
+<li><i class="sheet"></i><p><i>a.</i> <b>The eyes.</b> Your phone looks for these three squares first. They show where the code is and which way is up.</p></li>
+<li><i class="sheet"></i><p><i>b.</i> <b>The bones.</b> They are the same in every code of this size. The dotted lines show how big one cell is. The small square helps when the surface is not flat, like an arm.</p></li>
+<li><i class="sheet"></i><p><i>c.</i> <b>The name tag.</b> It is fifteen cells long and written twice. It says which mask is on and how much damage the code can take.</p></li>
+<li><i class="sheet"></i><p><i>d.</i> <b>The mask.</b> It flips every cell where row plus column can be divided by three, counted from zero. Without it there could be big empty areas, and scanners hate those.</p></li>
+<li><i class="sheet"></i><p><i>e.</i> <b>The memory.</b> It holds 34 bytes. The address is in here, with eight cells for each letter.</p></li>
+<li><i class="sheet"></i><p><i>f.</i> <b>The healing.</b> These 10 bytes are calculated from the other 34. The standard promises that they bring back four damaged bytes. Most scanners can do five.</p></li>
+<li><i class="skin"></i><p><i>g.</i> <b>The skin.</b> A code needs an empty border around it. Here it is my own skin.</p></li>
+</ul>
+<p>Fig. 1. The code in pieces. <button type="button" id="build" hidden>Put it together</button></p>
+
+<h2>The puzzle</h2>
+
+<p>Newton once sent Leibniz an anagram instead of telling him what he had found. Hooke hid his law of springs the same way. It is a good tradition, so here is mine.</p>
+
+<p>In Fig. 2 three letters of the address are wrong. Most scanners will not even notice. Scan it, and it still opens this page, because they repair the letters.</p>
+
+<ol>
+<li>Eleven cells in Fig. 2 are wrong. Find them and flip them in Fig. 3, which is the correct code. A letter that is complete shows up in Table 1 as eight ones and zeros.</li>
+<li>Ones and zeros are how a computer writes numbers. Table 2 has nine numbers that are already solved. Find out what each place is worth.</li>
+<li>Every letter has a number. Table 3 has all of them.</li>
+</ol>
+
+<p>Put the three new letters into the address. The first five letters after http:// are now a name, and the name is a page on this site.</p>
+
+<div class="pair">
+<figure>
+  <svg id="three" viewBox="-2 -2 29 29" role="img" aria-label="The code with eleven wrong cells."><path id="four" d="M0 0h7v7h-7zM8 0h1v1h-1zM11 0h1v1h1v-1h2v2h-1v2h3v4h1v3h1v2h1v-1h1v2h-1v2h1v-1h1v1h2v-1h1v7h-1v1h-1v1h2v1h-8v-1h3v-1h-4v-1h1v-1h-1v-1h-1v-1h1v-3h-2v-2h-2v-1h-2v2h-1v1h1v2h-2v-1h-2v-1h1v-1h-1v1h-2v-1h-3v-2h1v1h2v-1h1v-3h2v1h-1v1h1v1h-1v1h1v-1h2v-3h2v-1h1v2h-1v1h2v-2h2v2h1v1h1v-2h-1v-2h-2v-4h-2v-1h-1v-1h1v-1h-1v1h-1v-2h1zM16 0h1v3h-1zM18 0h7v7h-7zM1 1v5h5v-5zM19 1v5h5v-5zM2 2h3v3h-3zM8 2h1v1h1v1h-1v1h-1zM20 2h3v3h-3zM10 5h1v2h-1zM15 5v2h1v-2zM8 6h1v1h-1zM12 6h1v3h-1v-1h-1v-1h1zM0 8h4v1h-2v1h2v1h-1v1h1v1h-2v-1h-1v-2h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM20 8h3v1h-3zM24 8h1v1h-1zM19 9h1v1h1v1h-2zM23 9h1v1h-1zM21 11h2v1h2v2h-1v-1h-2v-1h-1zM0 12h1v1h-1zM15 14v1h1v-1zM22 14h2v1h-2zM0 15h1v1h-1zM10 15h2v1h-2zM17 15v1h1v-1zM13 16h1v1h-1zM11 17h1v1h-1zM17 17v3h3v-3zM21 17v1h3v-1zM0 18h7v7h-7zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM1 19v5h5v-5zM21 19v3h1v-1h1v-2zM2 20h3v3h-3zM12 20h1v1h-1zM8 21h1v1h1v-1h2v1h1v-1h1v2h2v1h-1v1h-2v-2h-2v2h-1v-1h-1v1h-1zM21 23v1h1v-1z"/></svg>
+  <figcaption>Fig. 2. The code with eleven wrong cells.</figcaption>
+</figure>
+<figure>
+  <svg id="map" viewBox="-2 -2 29 29" role="application" tabindex="0" aria-label="The code on my arm with its letters on top. Use the arrow keys to go from cell to cell, and Enter to flip a cell."><path class="q" d="M0 0h7v7h-7zM8 0h1v1h-1zM11 0h1v1h1v-1h2v2h-1v2h3v4h1v1h-1v2h-1v-2h-2v-4h-2v-1h-1v-1h1v-1h-1v1h-1v-2h1zM16 0h1v3h-1zM18 0h7v7h-7zM1 1v5h5v-5zM19 1v5h5v-5zM2 2h3v3h-3zM8 2h1v1h1v1h-1v1h-1zM20 2h3v3h-3zM10 5h1v2h-1zM15 5v2h1v-2zM8 6h1v1h-1zM12 6h1v3h-1v-1h-1v-1h1zM0 8h4v1h-2v1h2v1h-1v1h1v1h-2v-1h-1v-2h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM20 8h3v1h-3zM24 8h1v1h-1zM11 9h1v2h-1v1h2v-2h2v2h1v1h1v-1h1v-2h1v-1h1v1h1v1h-2v2h1v-1h1v3h-1v-1h-3v1h1v1h1v-1h1v1h1v-1h1v1h2v-1h1v7h-1v1h-1v1h2v1h-8v-1h3v-1h-4v-1h1v-1h-1v-1h-1v-1h1v-3h-2v-2h-2v-1h-2v2h-1v1h1v2h-2v-1h-2v-1h1v-1h-1v1h-2v-1h-3v-2h1v1h2v-1h1v-3h2v1h-1v1h1v1h-1v1h1v-1h2v-3h2zM23 9h1v1h-1zM21 11h2v1h2v2h-1v-1h-2v-1h-1zM0 12h1v1h-1zM15 14v1h1v-1zM22 14h2v1h-2zM0 15h1v1h-1zM10 15h2v1h-2zM13 16h1v1h-1zM11 17h1v1h-1zM17 17v3h3v-3zM21 17v1h3v-1zM0 18h7v7h-7zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM1 19v5h5v-5zM21 19v3h1v-1h1v-2zM2 20h3v3h-3zM12 20h1v1h-1zM8 21h1v1h1v-1h2v1h1v-1h1v2h2v1h-1v1h-2v-2h-2v2h-1v-1h-1v1h-1zM19 21v1h1v-1zM21 23v1h1v-1z"/><path class="m" d="M9 0h8M12 1h1M16 1h1M9 2h1M11 2h1M13 2h1M15 2h1M10 3h1M14 3h1M12 5h1M16 5h1M11 6h6M11 7h6M14 8h1M17 9h8M12 10h1M16 10h1M19 10h2M11 11h1M13 11h1M15 11h1M21 11h4M14 12h1M17 12h2M12 14h1M16 14h1M19 14h2M11 15h1M13 15h1M15 15h1M21 15h4M14 16h1M16 16h5M12 18h1M11 19h1M13 19h1M21 19h4M14 20h1M15 21h6M12 22h1M11 23h1M13 23h1M19 23h4M14 24h1M11 25h12M9 0v2M10 2v1M11 2v4M11 7v18M12 1v1M12 5v1M12 10v1M12 14v1M12 18v1M12 22v1M13 0v6M13 7v16M14 2v1M14 7v1M14 11v1M14 15v1M14 19v1M14 23v1M15 2v4M15 7v18M16 1v1M16 5v1M16 10v1M16 14v1M16 16v5M17 0v6M17 7v9M17 21v4M19 10v6M19 21v4M21 9v14M23 11v14M25 9v10"/><g class="l"><text x="24" y="17.55">h</text><text x="24" y="13.55">t</text><text x="23" y="10.55">t</text><text x="22" y="13.55">p</text><text x="22" y="17.55">:</text><text x="22" y="21.55">/</text><text x="21" y="24.55">/</text><text x="20" y="15.55">g</text><text x="20" y="12.55">e</text><text x="18" y="11.05">n</text><text x="18" y="14.55">c</text><text x="18" y="23.55">a</text><text x="16" y="23.55">y</text><text x="15.5" y="18.55">d</text><text x="16" y="13.05">e</text><text x="16" y="9.05">n</text><text x="16" y="4.05">i</text><text x="14" y="1.55">z</text><text x="14" y="4.78">.</text><text x="14" y="10.05">c</text><text x="14" y="14.05">o</text><text x="14" y="18.05">m</text><text x="14" y="22.05">/</text><text x="12" y="24.55">q</text><text x="12" y="21.05">r</text><text x="12" y="16.78">.</text><text x="12" y="13.05">h</text><text x="12" y="9.05">t</text><text x="12" y="4.05">m</text><text x="10" y="1.55">l</text></g></svg>
+  <figcaption>Fig. 3. The code on my arm. It says <span id="line">http://gencaydeniz.com/qr.html</span>, with eight cells for each letter.
+    <p id="tools" hidden><span id="out" aria-live="polite">Tap a cell to flip it.</span> <button type="button" id="again" hidden>Start over</button></p>
+  </figcaption>
+</figure>
+</div>
+
+<div class="pair">
+<table class="bits">
+  <caption>Table 1. The letters you changed, as ones and zeros, with the mask already off. You did not change letter 4. It is already solved, so you can check your rule with it.</caption>
+  <thead><tr><td></td><th scope="colgroup" colspan="8">ones and zeros</th><th scope="col">number</th><th scope="col">letter</th></tr></thead>
+  <tbody><tr><th scope="row">letter 4</th><td>0</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td class="n">112</td><td class="n">p</td></tr></tbody>
+  <tbody id="rows"></tbody>
+</table>
+<table class="tall bits">
+  <caption>Table 2. Nine numbers, written with ones and zeros.</caption>
+  <thead><tr><th scope="colgroup" colspan="8">ones and zeros</th><th scope="col">number</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td class="n">1</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td class="n">2</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td><b>1</b></td><td class="n">3</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td class="n">4</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td class="n">10</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td><td><b>1</b></td><td class="n">25</td></tr>
+    <tr><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td class="n">42</td></tr>
+    <tr><td>0</td><td><b>1</b></td><td><b>1</b></td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td class="n">104</td></tr>
+    <tr><td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td class="n">200</td></tr>
+  </tbody>
+</table>
+<table>
+  <caption>Table 3. The number of every letter. For example, 104 is in row 100 and column 4, so it is an h.</caption>
+  <thead><tr><th scope="col">number</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">90</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>a</td><td>b</td><td>c</td></tr>
+    <tr><th scope="row">100</th><td>d</td><td>e</td><td>f</td><td>g</td><td>h</td><td>i</td><td>j</td><td>k</td><td>l</td><td>m</td></tr>
+    <tr><th scope="row">110</th><td>n</td><td>o</td><td>p</td><td>q</td><td>r</td><td>s</td><td>t</td><td>u</td><td>v</td><td>w</td></tr>
+    <tr><th scope="row">120</th><td>x</td><td>y</td><td>z</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<form id="try"><label>gencaydeniz.com/<input type="text" id="word" name="word" autocomplete="off" autocapitalize="none" spellcheck="false" required></label> <button type="submit">Go</button></form>
+
+<details><summary>First hint</summary><p>In 1930 Clyde Tombaugh found Pluto by blinking between two photos of the same sky. Blink between the two codes and look for what moves. <button type="button" id="blink" hidden>Blink Fig. 2</button></p></details>
+<details><summary>Second hint</summary><p>Look at the fifteenth row from the top. Four cells next to each other are wrong there. Two of them belong to a g, and two belong to a c.</p></details>
+<details><summary>Third hint</summary><p>Compare 1, 2 and 3 in Table 2. Two ones together are worth the sum of both. After that, every row has exactly one place that you have not seen before.</p></details>
+<details><summary>Fourth hint</summary><p>From right to left, the places are worth 1, 2, 4, 8, 16, 32, 64 and 128. The name belongs to a man, not to a car.</p></details>
+
+<h2>Something to think about</h2>
+
+<blockquote aria-live="polite"><p id="quote">The greatest perfection is imperfection.</p><footer id="author"><a href="https://en.wikipedia.org/wiki/Lucilio_Vanini">Lucilio Vanini</a></footer></blockquote>
+<p id="more" hidden><button type="button" id="next">Next quote</button> <span id="seen"></span></p>
+
+<hr>
+
+<div class="view">
+<a href="/"><div class="pix above" role="img" aria-label="The town from above. Its roofs are the black cells of the code on my arm."></div></a>
+<p><a href="/">Whose arm is this?</a></p>
+<p>There is a small town on the first page. This is how the raven sees it.</p>
+</div>
 </main>
 
 <script>
+  const $ = id => document.getElementById(id);
+  if (document.referrer.startsWith(location.origin)) $('hello').textContent = 'You found my arm.';
+
+  /* Fig. 1: every sheet goes down on the skin. The browser flips what lies on top of each other, the same way the mask does. */
+  const parts = $('parts'), sheets = [...parts.querySelectorAll('.sheet')], skin = parts.querySelector('.skin');
+  function build() {
+    const on = parts.classList.toggle('together');
+    sheets.forEach((s, i) => {
+      s.style.transitionDelay = (on ? sheets.length - 1 - i : i) * 130 + 'ms';
+      s.style.transform = on ? `translateY(${skin.getBoundingClientRect().top - s.getBoundingClientRect().top}px)` : '';
+    });
+    $('build').textContent = on ? 'Take it apart' : 'Put it together';
+  }
+  $('build').onclick = build;
+  $('build').hidden = false;
+
+  /* Fig. 3: a small reader. The code starts in the bottom right corner and runs up and down in lanes of two cells. */
+  const bits = a => a.map(h => parseInt(h, 16).toString(2).padStart(25, 0)), mine = bits(['1fd2d7f','1047d41','175595d','175b85d','1751f5d','1044541','1fd557f','3700','1e5579d','1802122','eced70','c8cc4c','16cfed7','9b9ff1','ff8516','11b67a9','789ff','1a111','1fc555f','1040313','17411f3','17568d7','175f9fe','105ce14','1fd4cff']), wrong = bits(['1fd2d7f','1047d41','175595d','175b85d','1751f5d','1044541','1fd557f','3700','1e5579d','18021a2','ecedb0','c8cccc','16cfed7','9b9ff1','ff85e6','11b6769','789ff','1a111','1fc555f','1040313','17411f3','17568f7','175f9fe','105ce14','1fd4cff']);
+  const square = (r, c, a, b, n) => r >= a && r < a + n && c >= b && c < b + n;
+  const bones = (r, c) => square(r, c, 0, 0, 9) || square(r, c, 0, 17, 9) && r < 9 || square(r, c, 17, 0, 9) && c < 9 || square(r, c, 16, 16, 5) || r == 6 || c == 6;
+  const lane = [];
+  for (let c = 24, up = true; c > 0; c -= 2, up = !up) {
+    if (c == 6) c--;
+    for (let i = 0; i < 25; i++) for (const x of [c, c - 1]) { const r = up ? 24 - i : i; if (!bones(r, x)) lane.push([r, x]); }
+  }
+  const flipped = new Set(), id = ([r, c]) => 25 * r + c;
+  try { JSON.parse(sessionStorage.flipped || '[]').forEach(i => flipped.add(i)); } catch {}      // a wrong word must not cost you your work
+  const black = p => mine[p[0]][p[1]] ^ flipped.has(id(p));
+  const bit = ([r, c]) => black([r, c]) ^ (r + c) % 3 == 0;                     // take the mask off
+  const cells = k => lane.slice(12 + 8 * k, 20 + 8 * k);                       // 4 cells "here come bytes", 8 cells "30 of them", then the letters
+  const changed = k => cells(k).some(p => flipped.has(id(p)));
+  const isWrong = p => mine[p[0]][p[1]] != wrong[p[0]][p[1]], bad = lane.filter(isWrong);      // the cells you are looking for
+  const complete = k => changed(k) && cells(k).every(p => flipped.has(id(p)) == isWrong(p));
+  const box = ([r, c]) => `M${c} ${r}h1v1h-1z`;
+
+  const map = $('map'), texts = [...map.querySelectorAll('text')], before = texts.map(t => t.textContent);
+  const layer = (name, next) => { const p = document.createElementNS(map.namespaceURI, 'path'); p.id = name; map.insertBefore(p, next); return p; };
+  const dark = layer('dark', map.children[1]), light = layer('light', map.children[2]), red = layer('red', map.lastElementChild), here = layer('here', null);
+
+  /* This page does not calculate the new letters. That is your part. */
+  function draw() {
+    const on = lane.filter(p => flipped.has(id(p))), put = (e, a) => e.setAttribute('d', a.map(box).join(''));
+    put(dark, on.filter(black)); put(light, on.filter(p => !black(p))); put(red, on);
+    texts.forEach((t, k) => { t.textContent = changed(k) ? '?' : before[k]; t.classList.toggle('hot', changed(k)); });
+    $('line').innerHTML = before.map((l, k) => changed(k) ? '<b>?</b>' : l).join('');
+    $('rows').innerHTML = before.map((l, k) => complete(k) ? `<tr><th scope="row">letter ${k + 1}</th>${cells(k).map(p => `<td>${bit(p) ? '<b>1</b>' : 0}</td>`).join('')}<td class="n">?</td><td class="n">?</td></tr>` : '').join('');
+    $('again').hidden = !on.length;
+    try { sessionStorage.flipped = JSON.stringify([...flipped]); } catch {}
+  }
+  function flip(p) {
+    const i = lane.findIndex(q => id(q) == id(p)) - 12, k = i >> 3;
+    if (i < 0 || i >= 240) return $('out').textContent = 'This cell does not belong to a letter.';
+    flipped.delete(id(p)) || flipped.add(id(p));
+    draw();
+    const on = flipped.has(id(p)), found = bad.filter(q => flipped.has(id(q))).length;
+    $('out').textContent = lane.every(q => flipped.has(id(q)) == isWrong(q)) ? 'Now both codes are the same. The three letters are in Table 1.'
+      : !isWrong(p) ? (on ? 'This cell is the same in both figures. Tap it again to flip it back.' : 'Good, it is back to what it was.')
+      : !on ? 'This one was right. Tap it again.'
+      : `Right, ${found} of ${bad.length}. ` + (complete(k) ? `Letter ${k + 1} is complete, look at Table 1.` : `Letter ${k + 1} has more of them.`);
+  }
+  let at = [11, 20];
+  map.onclick = e => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(map.getScreenCTM().inverse());
+    if (p.x < 0 || p.y < 0 || p.x >= 25 || p.y >= 25) return;
+    here.setAttribute('d', ''); flip(at = [Math.floor(p.y), Math.floor(p.x)]);
+  };
+  map.onkeydown = e => {
+    const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key], go = e.key == 'Enter' || e.key == ' ';
+    if (!d && !go) return;
+    e.preventDefault();
+    if (go) return flip(at);
+    at = at.map((v, i) => Math.min(24, Math.max(0, v + d[i])));
+    here.setAttribute('d', box(at));
+    $('out').textContent = `Row ${at[0] + 1}, column ${at[1] + 1}, ${black(at) ? 'black' : 'white'}.`;
+  };
+  $('again').onclick = () => { flipped.clear(); draw(); $('out').textContent = 'Tap a cell to flip it.'; };
+  $('tools').hidden = false;
+  if (flipped.size) draw();
+
+  /* First hint: show the two codes in turn, in the same place */
+  const four = $('four'), false_ = four.getAttribute('d'), true_ = map.firstElementChild.getAttribute('d');
+  let blink;
+  $('blink').onclick = () => {
+    if (blink) { clearInterval(blink); blink = 0; four.setAttribute('d', false_); $('blink').textContent = 'Blink Fig. 2'; return; }
+    let on = false; $('blink').textContent = 'Stop';
+    blink = setInterval(() => four.setAttribute('d', (on = !on) ? true_ : false_), 500);
+  };
+  $('blink').hidden = false;
+
+  $('try').onsubmit = e => { e.preventDefault(); location.href = encodeURIComponent($('word').value.trim().toLowerCase()) + '.html'; };
+
   const quotes = [
     { text: "The greatest perfection is imperfection.", author: "Lucilio Vanini", link: "https://en.wikipedia.org/wiki/Lucilio_Vanini" },
     { text: "I build things. That's what I do.", author: "Me, literally", link: "index.html" },
@@ -69,8 +298,6 @@
     { text: "Systems that aren't tested don't work.", author: "Hard-earned wisdom", link: null },
     { text: "It's not a bug – it's an undocumented feature.", author: "Anonymous", link: null }
   ];
-  const $ = id => document.getElementById(id);
-
   /* Every quote comes once, in random order, before one comes again */
   let left = [];
   function nextQuote() {
@@ -79,17 +306,11 @@
     $('quote').textContent = q.text;
     $('author').textContent = q.link ? '' : q.author;
     if (q.link) { const a = document.createElement('a'); a.href = q.link; a.textContent = q.author; $('author').append(a); }
-    $('seen').max = quotes.length; $('seen').value = quotes.length - left.length;
+    $('seen').textContent = `${quotes.length - left.length} of ${quotes.length}`;
   }
   $('next').onclick = nextQuote;
   $('more').hidden = false;
   nextQuote();
-
-  /* First the code you scanned, then the town. The code stays until the picture is there. */
-  const code = document.querySelector('.code'), town = code.querySelector('img'), view = $('view');
-  if (!town.complete) { code.classList.add('loading'); town.onload = () => code.classList.remove('loading'); }
-  view.onclick = () => { const on = code.classList.toggle('plain'); view.textContent = on ? 'Show the town' : 'Show the code'; };
-  view.hidden = false;
 </script>
 </body>
 </html>

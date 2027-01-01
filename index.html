@@ -1,134 +1,152 @@
 <!DOCTYPE html>
+<!--
+                                 +++##
+                               #::+########
+                              +++#############
+                            :+:++##############
+                         #::::++#######  ##########
+                       :+:::++#########  #oo.oo.oo#
+                     :::::+############  #oo.oo.oo#
+                   :::::++############   #........#
+                  +::::+######+#######   #oo.oo.oo#
+                 :::+#######++#######
+                +:+########+########
+               #++#######++#######
+              ++#######++#######
+             ########+########
+           ++#####++#########
+         #+####++          ##
+        ####++#          ######
+      ###++#
+    ###+##
+  +#:##
+ ###
+
+You looked at the source. I would have done the same.
+Yes, the answer is in here, but it is more fun to solve it.
+-->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gencay Deniz</title>
-  <meta name="description" content="Gencay Deniz builds things. He is Technical Leader and IT Enterprise Architect at Arçelik-LG in Kocaeli, Turkey.">
-  <link rel="canonical" href="https://gencaydeniz.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Gencay Deniz">
-  <meta property="og:description" content="I build things.">
-  <meta property="og:url" content="https://gencaydeniz.com/">
-  <meta property="og:image" content="https://gencaydeniz.com/imgs/preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#01051e">
-  <link rel="icon" href="imgs/favicon.ico">
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next-tr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="time.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gencay Deniz</title>
+<meta name="description" content="Gencay Deniz. I build things.">
+<link rel="canonical" href="https://gencaydeniz.com/">
+<meta property="og:title" content="Gencay Deniz">
+<meta property="og:description" content="I build things.">
+<meta property="og:url" content="https://gencaydeniz.com/">
+<meta property="og:image" content="https://gencaydeniz.com/imgs/preview.png">
+<link rel="icon" href="imgs/favicon.ico">
+<link rel="stylesheet" href="style.css?v=9">
+<script src="colors.js?v=9"></script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="me">
-    <h1>Gencay Deniz</h1>
-    <p class="claim">I build things.</p>
-    <p class="intro">I love understanding how things work and making them better, somewhere between software, hardware and systems. I try to do my best, knowing that the greatest perfection is imperfection.</p>
-    <ul class="links">
-      <li><a href="mailto:zinedyacneg@gmail.com">Email</a></li>
-      <li><a href="https://linkedin.com/in/gencaydeniz">LinkedIn</a></li>
-      <li><a href="https://scholar.google.com/citations?user=RQY4tAcAAAAJ&amp;hl=en">Google Scholar</a></li>
-    </ul>
-  </div>
-  <picture>
-    <source media="(min-width: 62em)" type="image/avif" sizes="100vw" width="2880" height="1440"
-            srcset="imgs/portrait-wide-1440.avif 1440w, imgs/portrait-wide-1920.avif 1920w, imgs/portrait-wide-2880.avif 2880w">
-    <source media="(min-width: 62em)" srcset="imgs/portrait-wide.jpg" width="1440" height="720">
-    <source type="image/avif" sizes="100vw" width="1290" height="3162"
-            srcset="imgs/portrait-tall-860.avif 860w, imgs/portrait-tall-1290.avif 1290w">
-    <img src="imgs/portrait-tall.jpg" width="860" height="2108" fetchpriority="high"
-         alt="A night sky with northern lights. My left arm reaches into the picture, with two tattoos: an infinity sign that says never give up, and a QR code. A small town with lit windows and a half-finished tower grows out of the code. A raven sits on my finger.">
-  </picture>
+<header>
+<div class="words">
+<h1>Gencay Deniz</h1>
+<p class="claim">I build things.</p>
+<p>I love tinkering, and finding out how something works so I can make it better. I am a little bit of a perfectionist, even though I know that &ldquo;the greatest perfection is imperfection&rdquo;, as Lucilio Vanini said.</p>
+<nav>
+<a href="mailto:zinedyacneg@gmail.com">zinedyacneg@gmail.com</a>
+<a href="https://linkedin.com/in/gencaydeniz">LinkedIn</a>
+<a href="https://scholar.google.com/citations?user=RQY4tAcAAAAJ&amp;hl=en">Google Scholar</a>
+</nav>
+</div>
+
+<div class="board">
+<div class="pix town" role="img" aria-label="A small board with four buildings on it, in big pixels. A school with a clock tower, a pile of books, a workshop with people on the roof, and a tower that is not finished yet. A crane stands next to it."></div>
+<a class="house campus" href="#campus"><b>2018</b> The campus</a>
+<a class="house shop" href="#workshop"><b>2022</b> The workshop</a>
+<a class="house lab" href="#lab"><b>2014</b> The lab</a>
+<span class="house tower">Under construction</span>
+<a class="raven" href="#missing" aria-label="A raven sits on the tower and holds a small square in its beak."></a>
+</div>
+
+<div class="under">
+<span>Level 1 of 3.</span>
+<div class="colors" role="radiogroup" aria-labelledby="pick"><span id="pick">Colors:</span>
+<label><input type="radio" name="colors" id="day">Day</label>
+<label><input type="radio" name="colors" id="night">Night</label>
+<label><input type="radio" name="colors" id="green">Green</label>
+<label><input type="radio" name="colors" id="amber">Amber</label>
+</div>
+</div>
 </header>
 
 <main>
-  <p class="note">I asked my AI how it sees me, and this is what it drew. Both tattoos are real. The code on my forearm opens <a href="qr.html">a page on this site</a>, and the town is built from that same code. You can also <a href="imgs/portrait.jpg">open the picture in full size</a>.</p>
+<h2>Where I have worked</h2>
 
-  <section>
-    <h2>Where I have worked</h2>
+<article id="workshop" class="shop">
+<p class="year"><b>2022</b> to today</p>
+<h3>Arçelik-LG</h3>
+<p>On paper I am Technical Leader and IT Enterprise Architect. In practice I sit between SAP, machines, databases and people, and make them work together. I also write the code, deploy it, and I am the one they call when it breaks.</p>
+<p>I lead a small team, and we look after everything we write. In 2026 we moved to SAP S/4HANA and a new MES while production kept running, and I led the integration side. These days I work on AI for production: computer vision, predictive maintenance and GenAI.</p>
+</article>
 
-    <article>
-      <p class="when"><b>2022</b> to today</p>
-      <div>
-        <h3>Arçelik-LG</h3>
-        <p class="role">Technical Leader, IT Enterprise Architect</p>
-        <p>I lead a small software team. We build our own systems for the production lines and maintain them ourselves. One of them records which critical part goes into which product on high-speed lines, with an error rate under 0.5%.</p>
-        <p>I led the integration architecture for SAP S/4HANA and brought in a new production system (MES) while the lines kept running. It was like changing the engine mid-flight. These days I work on AI for production: computer vision, predictive maintenance and GenAI.</p>
-        <p>I joined as Senior IT Specialist, became IT Process Leader in 2023, IT Enterprise Architect in 2024 and Technical Leader in 2026.</p>
-      </div>
-    </article>
+<article>
+<p class="year"><b>2019</b> to 2021</p>
+<h3>Önder Mühendislik</h3>
+<p>I moved the company to Microsoft 365 and set up backup and disaster recovery, on my own.</p>
+</article>
 
-    <article>
-      <p class="when"><b>2019</b> to 2021</p>
-      <div>
-        <h3>Önder Mühendislik</h3>
-        <p class="role">Senior IT Specialist</p>
-        <p>I moved the company from its own mail server to Microsoft 365 and set up backup and disaster recovery, all on my own.</p>
-      </div>
-    </article>
+<article id="campus" class="campus">
+<p class="year"><b>2018</b> to 2019</p>
+<h3>Bahçeşehir Koleji</h3>
+<p>This was my first full-time job. I set up the IT of a school campus from zero, for more than 500 users.</p>
+</article>
 
-    <article>
-      <p class="when"><b>2018</b> to 2019</p>
-      <div>
-        <h3>Bahçeşehir Koleji</h3>
-        <p class="role">IT Specialist</p>
-        <p>This was my first full-time job. I set up the IT infrastructure of a school campus from zero, for more than 500 users, and took care of support and training.</p>
-      </div>
-    </article>
+<article id="lab" class="lab">
+<p class="year"><b>2014</b> to 2018</p>
+<h3>Kocaeli University, Human-Computer Interaction lab</h3>
+<p>I helped set up the lab from zero, watched people fill in forms on their phones, and co&#8209;wrote four papers.</p>
+</article>
 
-    <article>
-      <p class="when"><b>2014</b> to 2018</p>
-      <div>
-        <h3>Kocaeli University</h3>
-        <p class="role">Research assistant, Human-Computer Interaction Research Laboratory</p>
-        <p>I helped set up the lab from zero. I ran usability tests there, some of them with 50 people or more, and co-wrote four peer-reviewed papers.</p>
-      </div>
-    </article>
-  </section>
+<article>
+<p class="year"><b>2013</b> to 2022</p>
+<h3>Freelance</h3>
+<p>I built a reporting platform for a holding with several fast-food brands, an integration between ERP and CRM, calculation software for mold manufacturing, an iOS and Android app for a TV broadcaster, and the library software of an Android e&#8209;reader.</p>
+</article>
 
-  <section>
-    <h2>What I built on my own</h2>
-    <p class="lead">From 2013 to 2022 I also took on software projects by myself, next to my studies and jobs.</p>
-    <ul class="list">
-      <li><span class="when">2021</span> <p>A reporting platform for a holding with several fast-food brands. People could build their own reports and charts in it, and share them by role.</p></li>
-      <li><span class="when">2020</span> <p>An integration between an ERP and a CRM system.</p></li>
-      <li><span class="when">2016</span> <p>Calculation software for mold manufacturing.</p></li>
-      <li><span class="when">2014</span> <p>An iOS and Android app for a TV broadcaster, with live TV and news.</p></li>
-      <li><span class="when">2013</span> <p>Library software for an Android e-reader. It opened your books and remembered where you left off.</p></li>
-    </ul>
-  </section>
+<h2>What I published</h2>
 
-  <section>
-    <h2>What I published</h2>
-    <ul class="list">
-      <li><span class="when">2019</span> <p><a href="https://doi.org/10.1016/j.csi.2018.06.001">A comparison of mobile form controls for different tasks</a> <small>Computer Standards &amp; Interfaces, with Pınar Onay Durdu</small></p></li>
-      <li><span class="when">2016</span> <p><a href="https://doi.org/10.1007/978-3-319-40406-6_1">Comparison of Mobile Input Methods</a> <small>Design, User Experience, and Usability (DUXU), with Pınar Onay Durdu</small></p></li>
-      <li><span class="when">2016</span> <p><a href="https://doi.org/10.1007/978-3-319-39516-6_14">BCI-Related Research Focus at HCI International Conference</a> <small>HCI International, with Pınar Onay Durdu</small></p></li>
-      <li><span class="when">2015</span> <p><a href="https://ceur-ws.org/Vol-1483/58_Bildiri.pdf" lang="tr">UYMS Araştırma Eğilimleri: Bir Sistematik Eşleme Çalışması</a> <small>Turkish National Software Engineering Symposium, with N. Turdaliev, B. Bilgin, P. Onay Durdu, D. İncebacak and A. Mutlu</small></p></li>
-    </ul>
-  </section>
+<ul>
+<li><a href="https://doi.org/10.1016/j.csi.2018.06.001">A comparison of mobile form controls for different tasks</a>, 2019</li>
+<li><a href="https://doi.org/10.1007/978-3-319-40406-6_1">Comparison of Mobile Input Methods</a>, 2016</li>
+<li><a href="https://doi.org/10.1007/978-3-319-39516-6_14">BCI-Related Research Focus at HCI International Conference</a>, 2016</li>
+<li><a href="https://ceur-ws.org/Vol-1483/58_Bildiri.pdf" lang="tr">UYMS Araştırma Eğilimleri: Bir Sistematik Eşleme Çalışması</a>, 2015</li>
+</ul>
 
-  <section>
-    <h2>Where I studied</h2>
-    <ul class="list spans">
-      <li><span class="when">2017 to 2020</span> <p>Ph.D. Computer Engineering, Kocaeli University <small>I completed the courses and postponed the thesis.</small></p></li>
-      <li><span class="when">2014 to 2017</span> <p>M.Sc. Computer Engineering, Kocaeli University</p></li>
-      <li><span class="when">2008 to 2013</span> <p>B.Sc. Computer Engineering, Istanbul Commerce University</p></li>
-    </ul>
-  </section>
+<h2>Where I studied</h2>
+
+<ul>
+<li>Ph.D. Computer Engineering, Kocaeli University, 2017 to 2020. I finished the courses and postponed the thesis.</li>
+<li>M.Sc. Computer Engineering, Kocaeli University, 2014 to 2017</li>
+<li>B.Sc. Computer Engineering, Istanbul Commerce University, 2008 to 2013</li>
+</ul>
+
+<hr>
+
+<figure id="missing">
+<svg width="256" height="256" role="img" aria-label="Nine pictures in three rows, and the last one is missing. Every picture has nine cells, here as ones and zeros. First row: 001 011 110, then 110 011 110, then 111 000 000. Second row: 011 100 100, then 011 001 011, then 000 101 111. Third row: 010 111 010, then 101 010 101, and then the missing one.">
+<path class="frames" d="M0 0h72v72h-72zM24 0v72M48 0v72M0 24h72M0 48h72M92 0h72v72h-72zM116 0v72M140 0v72M92 24h72M92 48h72M184 0h72v72h-72zM208 0v72M232 0v72M184 24h72M184 48h72M0 92h72v72h-72zM24 92v72M48 92v72M0 116h72M0 140h72M92 92h72v72h-72zM116 92v72M140 92v72M92 116h72M92 140h72M184 92h72v72h-72zM208 92v72M232 92v72M184 116h72M184 140h72M0 184h72v72h-72zM24 184v72M48 184v72M0 208h72M0 232h72M92 184h72v72h-72zM116 184v72M140 184v72M92 208h72M92 232h72M184 184h72v72h-72zM208 184v72M232 184v72M184 208h72M184 232h72"/>
+<path d="M48 0h24v24h-24zM24 24h48v24h-48zM0 48h48v24h-48zM92 0h48v24h-48zM116 24h48v24h-48zM92 48h48v24h-48zM184 0h72v24h-72zM24 92h48v24h-48zM0 116h24v24h-24zM0 140h24v24h-24zM116 92h48v24h-48zM140 116h24v24h-24zM116 140h48v24h-48zM184 116h24v24h-24zM232 116h24v24h-24zM184 140h72v24h-72zM24 184h24v24h-24zM0 208h72v24h-72zM24 232h24v24h-24zM92 184h24v24h-24zM140 184h24v24h-24zM116 208h24v24h-24zM92 232h24v24h-24zM140 232h24v24h-24z"/>
+</svg>
+<div>
+<input type="checkbox" aria-label="top left">
+<input type="checkbox" aria-label="top middle">
+<input type="checkbox" aria-label="top right">
+<input type="checkbox" aria-label="middle left">
+<input type="checkbox" aria-label="middle">
+<input type="checkbox" aria-label="middle right">
+<input type="checkbox" aria-label="bottom left">
+<input type="checkbox" aria-label="bottom middle">
+<input type="checkbox" aria-label="bottom right">
+<a href="qr.html"><img src="imgs/arm.gif" width="88" height="31" alt="This is on my arm"></a>
+<p>One is missing.</p>
+</div>
+</figure>
 </main>
-
-<footer>
-  <p>Kocaeli, Turkey. I speak Turkish and English. Write to me at <a href="mailto:zinedyacneg@gmail.com">zinedyacneg@gmail.com</a>.</p>
-  <p class="tools" hidden>
-    <button type="button" id="time">Light or dark</button>
-    <button type="button" onclick="print()">Print as a CV</button>
-  </p>
-  <p class="date">Updated January 2027.</p>
-</footer>
 
 </body>
 </html>

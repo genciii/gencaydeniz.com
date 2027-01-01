@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikola Tesla</title>
+<meta name="description" content="You found him.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="imgs/favicon.ico">
+<link rel="stylesheet" href="style.css?v=9">
+<script src="colors.js?v=9"></script>
+<style>.board { --down: 9.4rem } canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }</style>
+</head>
+<body>
+
+<header>
+<div class="words">
+<h1>Nikola Tesla</h1>
+<p class="claim">The man, not the car.</p>
+<p>You found him. Three letters were wrong, and gencaydeniz became teslaydeniz. In Spanish, <i lang="es">y</i> means <i>and</i>, so it reads <i lang="es">Tesla y Deniz</i>: Tesla and Deniz. I did not plan that.</p>
+<p>In 1882 he was walking in a park in Budapest with a friend when he understood how to build this motor. He drew it in the sand with a stick, and he saw it so clearly that he said: &ldquo;See my motor here; watch me reverse it.&rdquo;</p>
+<p id="tools" hidden><button type="button" id="reverse">Reverse it</button> <button type="button" id="stop">Stop</button></p>
+</div>
+
+<div class="board" role="img" aria-label="Nikola Tesla's motor in big pixels: an iron ring with four coils, and a needle that turns in the middle. It stands on a strip of paper with two waves, one a quarter turn behind the other. A white pigeon sits on top.">
+<div class="pix motor"></div>
+<canvas id="motor" width="350" height="216"></canvas>
+</div>
+
+<div class="under">
+<span>Level 3 of 3.</span>
+<div class="colors" role="radiogroup" aria-labelledby="pick"><span id="pick">Colors:</span>
+<label><input type="radio" name="colors" id="day">Day</label>
+<label><input type="radio" name="colors" id="night">Night</label>
+<label><input type="radio" name="colors" id="green">Green</label>
+<label><input type="radio" name="colors" id="amber">Amber</label>
+</div>
+</div>
+</header>
+
+<main>
+<h2>Why it turns</h2>
+
+<p>Two currents run through the four coils, one a quarter turn behind the other. First one pair of coils pulls, then the other, and the needle runs after them. Turn one current around, and the motor turns the other way.</p>
+
+<p>The white pigeon was his favourite.</p>
+
+<h2>Divisible by three</h2>
+
+<p>In 1919 he wrote that everything he repeated had to be divisible by three. If he missed, he did it all over again, &ldquo;even if it took hours&rdquo;. I know that feeling.</p>
+
+<ul>
+<li>His last hotel room was number 3327, and that is 3 × 1109.</li>
+<li>In my code his five letters are 116, 101, 115, 108 and 97. Together they are 537, and that is 3 × 179.</li>
+<li>The mask on my arm flips every cell where row plus column can be divided by three.</li>
+</ul>
+
+<h2>Five wrong bytes</h2>
+
+<p>The three wrong letters lie across five bytes of the code. The standard promises to repair four. Most scanners still find the way. They do not give up, and you did not either.</p>
+
+<p>If you could not read ones and zeros before, you can now. <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Relax and enjoy.</a></p>
+
+<p><a href="qr.html">Back to the arm</a></p>
+</main>
+
+<script>
+  /* Two currents, a quarter turn apart. Their sum is an arrow that turns, and the needle runs after it. Every dot here is one dot of the picture. */
+  const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const W = 350, H = 216, X = 175, Y = 106, TOP = 182, MID = 198, WAVE = 70, TURN = 2 * Math.PI;
+  const paint = $('motor').getContext('2d'), image = paint.createImageData(W, H), dots = new Uint32Array(image.data.buffer);
+  const coils = [[], []], disc = [], color = {};
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const u = x + .5 - X, v = y + .5 - Y, r = Math.hypot(u, v), a = Math.atan2(v, u) * 180 / Math.PI, side = Math.round(a / 90), d = a - side * 90;
+    if (r < 33) disc.push([y * W + x, u, v]);
+    if (r <= 37 || r >= 68 || Math.abs(d) >= 21.6) continue;
+    const wire = k => { const v = r * Math.sin((d - k * 6.2) * Math.PI / 180); return v > -.6 && v < .4; };
+    if (![-3, -2, -1, 0, 1, 2, 3].some(wire)) coils[1 - Math.abs(side) % 2].push(y * W + x);
+  }
+  let t = .6, way = 1, angle = t, run = !still, before = 0;
+  function colors() {
+    const css = getComputedStyle(document.documentElement);
+    for (const k of ['paper', 'ink', 'c1', 'c2', 'off1', 'off2', 'iron', 'needle', 'strip', 'grid', 'wire']) {
+      const n = parseInt(css.getPropertyValue('--' + k).trim().slice(1), 16);
+      color[k] = (255 << 24 | (n & 255) << 16 | n & 65280 | n >> 16) >>> 0;
+    }
+    show();
+  }
+  function show() {
+    const a = Math.cos(t), b = way * Math.sin(t), c = Math.cos(angle), s = Math.sin(angle);
+    for (const i of coils[0]) dots[i] = Math.abs(a) > .7 ? color.c1 : color.off1;
+    for (const i of coils[1]) dots[i] = Math.abs(b) > .7 ? color.c2 : color.off2;
+    for (const [i, x, y] of disc) {
+      const u = x * c + y * s, v = Math.abs(y * c - x * s);                       // turn the dot back and look what was there
+      dots[i] = Math.abs(x) < 3 && Math.abs(y) < 3 ? color.wire : u > -20 && u < 10 && v < 2 || u >= 10 && u < 25 && v < (25 - u) * 7 / 15 ? color.needle : v < 13 && u * u + v * v < 961 ? color.iron : color.paper;
+    }
+    const put = (x, y, k) => dots[y * W + x] = color[k];
+    for (let x = 1; x < W - 1; x++) {
+      for (let y = TOP + 1; y < TOP + 31; y++) put(x, y, (x - X) % 14 && y != MID ? 'strip' : 'grid');
+      const p = t - TURN * (x - X) / WAVE;
+      for (const [k, v] of [['c1', Math.cos(p)], ['c2', way * Math.sin(p)]]) for (const d of [0, 1]) put(x, Math.round(MID - 11 * v) + d, k);
+    }
+    for (const [k, v] of [['c1', a], ['c2', b]]) for (let d = 0; d < 36; d++) {
+      const x = d % 6, y = d / 6 | 0;
+      put(X - 3 + x, Math.round(MID - 11 * v) - 2 + y, x % 5 && y % 5 ? k : 'wire');
+    }
+    paint.putImageData(image, 0, 0);
+  }
+  function step(now) {
+    if (!run) return;
+    requestAnimationFrame(step);
+    if (now - before < 38) return;               // 25 pictures a second are enough for big dots
+    t += Math.min(100, now - before) / 1000;     // one turn takes 2 pi seconds
+    before = now;
+    let d = Math.atan2(way * Math.sin(t), Math.cos(t)) - angle;
+    angle += .28 * Math.atan2(Math.sin(d), Math.cos(d));
+    show();
+  }
+  $('reverse').onclick = () => { way = -way; if (!run) angle = Math.atan2(way * Math.sin(t), Math.cos(t)); show(); };
+  $('stop').onclick = () => { run = !run; $('stop').textContent = run ? 'Stop' : 'Start'; if (run) requestAnimationFrame(step); };
+  $('stop').textContent = run ? 'Stop' : 'Start';
+  $('tools').hidden = false;
+  for (const e of ['change', 'pageshow']) addEventListener(e, colors);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
+  colors(); if (run) requestAnimationFrame(step);
+</script>
+</body>
+</html>
