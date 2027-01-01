@@ -1,80 +1,95 @@
 <!DOCTYPE html>
+<!-- The address of this page is tattooed on my arm. Never rename or move this file. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>You scanned my arm!</title>
+  <meta name="description" content="The page behind the QR code on my forearm.">
+  <link rel="canonical" href="https://gencaydeniz.com/qr.html">
+  <meta property="og:title" content="You scanned my arm!">
+  <meta property="og:description" content="The page behind the QR code on my forearm.">
+  <meta property="og:url" content="https://gencaydeniz.com/qr.html">
+  <meta property="og:image" content="https://gencaydeniz.com/imgs/preview.jpg">
   <link rel="icon" href="imgs/favicon.ico">
-  <script>
-    /* Day or night, before the first paint */
-    (() => { let t; try { t = localStorage.getItem('gd-time'); } catch {}
-      document.documentElement.dataset.time = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); })();
-  </script>
-  <link rel="stylesheet" href="style.css">
-  <noscript><style>figure, .thought { display: none; }</style></noscript>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-tr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="time.js"></script>
 </head>
 <body>
 <main class="arm">
 
-  <a class="home" href="index.html"><img src="imgs/gd_logo.png" alt="" width="159" height="84">Gencay Deniz</a>
+  <a class="home" href="index.html"><img src="imgs/gd_logo.png" alt="" width="176" height="84">Gencay Deniz</a>
 
-  <h1>You scanned my arm.</h1>
-  <p class="lead">Or my website, it is the same code. This is the town behind it.</p>
+  <div class="hello">
+    <h1>You scanned my arm.</h1>
+    <p>The code is also a town, and you are looking at it from above.</p>
+  </div>
 
   <figure>
-    <canvas class="town" role="img" aria-label="The QR code you scanned, tilting until it becomes a small town."></canvas>
-    <figcaption>
-      <button type="button" data-view>Look from above</button>
-      <button type="button" data-lights>Lights on</button>
-    </figcaption>
+    <div class="code">
+      <picture>
+        <source type="image/avif" srcset="imgs/town-720.avif 720w, imgs/town-1080.avif 1080w" sizes="(min-width: 62em) 42vw, 92vw">
+        <img src="imgs/town.jpg" width="900" height="900" alt="A town seen from straight above. The dark roofs are the cells of the QR code on my arm, the bright streets are the gaps.">
+      </picture>
+      <svg viewBox="-1.945 -1.945 28.889 28.889" aria-hidden="true"><path fill="#f3e4c4" d="M-3-3h32v32h-32z"/><path fill="#141b30" d="M0 0h7v1h-7zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h2v1h-2zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h5v1h-5zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h3v1h-3zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h5v1h-5zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM11 7h2v1h-2zM14 7h3v1h-3zM0 8h4v1h-4zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h4v1h-4zM20 8h3v1h-3zM24 8h1v1h-1zM0 9h2v1h-2zM11 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM1 10h3v1h-3zM5 10h2v1h-2zM9 10h3v1h-3zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h3v1h-3zM1 11h2v1h-2zM5 11h1v1h-1zM9 11h2v1h-2zM13 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM0 12h1v1h-1zM2 12h2v1h-2zM5 12h2v1h-2zM9 12h7v1h-7zM17 12h2v1h-2zM20 12h1v1h-1zM22 12h3v1h-3zM1 13h1v1h-1zM4 13h2v1h-2zM7 13h3v1h-3zM12 13h9v1h-9zM24 13h1v1h-1zM1 14h9v1h-9zM14 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h2v1h-2zM0 15h1v1h-1zM4 15h2v1h-2zM7 15h2v1h-2zM10 15h2v1h-2zM14 15h4v1h-4zM19 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM6 16h4v1h-4zM13 16h1v1h-1zM16 16h9v1h-9zM8 17h2v1h-2zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h5v1h-5zM0 19h1v1h-1zM6 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM12 20h1v1h-1zM16 20h5v1h-5zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM13 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM22 21h3v1h-3zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h6v1h-6zM16 22h8v1h-8zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h3v1h-3zM13 23h3v1h-3zM20 23h1v1h-1zM22 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h2v1h-2zM17 24h8v1h-8z"/></svg>
+    </div>
+    <button type="button" id="view" hidden>Show the code</button>
   </figure>
 
   <div class="thought">
     <p>Congrats on finding this. Here's something to think about:</p>
-    <blockquote aria-live="polite"><p id="quote"></p><footer id="author"></footer></blockquote>
-    <progress id="seen" value="0" max="1" aria-label="Quotes you have seen"></progress>
-    <button type="button" id="next">Next quote</button>
+    <blockquote aria-live="polite"><p id="quote">The greatest perfection is imperfection.</p><footer id="author"><a href="https://en.wikipedia.org/wiki/Lucilio_Vanini">Lucilio Vanini</a></footer></blockquote>
+    <div id="more" hidden>
+      <progress id="seen" value="0" max="1" aria-label="Quotes you have seen"></progress>
+      <button type="button" id="next">Next quote</button>
+    </div>
+    <p class="rest">You know my arm now. <a href="index.html">Meet the rest of me</a>.</p>
   </div>
 
 </main>
 
-<script src="town.js"></script>
 <script>
-  startPage({ from: 0, to: 1, wait: 900 });      // first the code you scanned, then the town
-
   const quotes = [
-      { text: "The greatest perfection is imperfection.", author: "Lucilio Vanini", link: "https://en.wikipedia.org/wiki/Lucilio_Vanini" },
-      { text: "I build things. That's what I do.", author: "Me, literally", link: "index.html" },
-      { text: "Any sufficiently advanced technology is indistinguishable from magic.", author: "Arthur C. Clarke", link: "https://en.wikipedia.org/wiki/Arthur_C._Clarke" },
-      { text: "The best way to predict the future is to invent it.", author: "Alan Kay", link: "https://en.wikipedia.org/wiki/Alan_Kay" },
-      { text: "Make it work, make it right, make it fast.", author: "Kent Beck", link: "https://en.wikipedia.org/wiki/Kent_Beck" },
-      { text: "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", author: "Antoine de Saint-Exupéry", link: "https://en.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry" },
-      { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds", link: "https://en.wikipedia.org/wiki/Linus_Torvalds" },
-      { text: "First, solve the problem. Then, write the code.", author: "John Johnson", link: null },
-      { text: "The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.", author: "Brian Kernighan", link: "https://en.wikipedia.org/wiki/Brian_Kernighan" },
-      { text: "A ship in port is safe, but that's not what ships are built for.", author: "Grace Hopper", link: "https://en.wikipedia.org/wiki/Grace_Hopper" },
-      { text: "There are only two hard things in Computer Science: cache invalidation and naming things.", author: "Phil Karlton", link: null },
-      { text: "Premature optimization is the root of all evil.", author: "Donald Knuth", link: "https://en.wikipedia.org/wiki/Donald_Knuth" },
-      { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman", link: null },
-      { text: "Programs must be written for people to read, and only incidentally for machines to execute.", author: "Harold Abelson", link: "https://en.wikipedia.org/wiki/Hal_Abelson" },
-      { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House", link: null },
-      { text: "Systems that aren't tested don't work.", author: "Hard-earned wisdom", link: null },
-      { text: "It's not a bug – it's an undocumented feature.", author: "Anonymous", link: null }
+    { text: "The greatest perfection is imperfection.", author: "Lucilio Vanini", link: "https://en.wikipedia.org/wiki/Lucilio_Vanini" },
+    { text: "I build things. That's what I do.", author: "Me, literally", link: "index.html" },
+    { text: "Any sufficiently advanced technology is indistinguishable from magic.", author: "Arthur C. Clarke", link: "https://en.wikipedia.org/wiki/Arthur_C._Clarke" },
+    { text: "The best way to predict the future is to invent it.", author: "Alan Kay", link: "https://en.wikipedia.org/wiki/Alan_Kay" },
+    { text: "Make it work, make it right, make it fast.", author: "Kent Beck", link: "https://en.wikipedia.org/wiki/Kent_Beck" },
+    { text: "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", author: "Antoine de Saint-Exupéry", link: "https://en.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry" },
+    { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds", link: "https://en.wikipedia.org/wiki/Linus_Torvalds" },
+    { text: "First, solve the problem. Then, write the code.", author: "John Johnson", link: null },
+    { text: "The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.", author: "Brian Kernighan", link: "https://en.wikipedia.org/wiki/Brian_Kernighan" },
+    { text: "A ship in port is safe, but that's not what ships are built for.", author: "Grace Hopper", link: "https://en.wikipedia.org/wiki/Grace_Hopper" },
+    { text: "There are only two hard things in Computer Science: cache invalidation and naming things.", author: "Phil Karlton", link: null },
+    { text: "Premature optimization is the root of all evil.", author: "Donald Knuth", link: "https://en.wikipedia.org/wiki/Donald_Knuth" },
+    { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman", link: null },
+    { text: "Programs must be written for people to read, and only incidentally for machines to execute.", author: "Harold Abelson", link: "https://en.wikipedia.org/wiki/Hal_Abelson" },
+    { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House", link: null },
+    { text: "Systems that aren't tested don't work.", author: "Hard-earned wisdom", link: null },
+    { text: "It's not a bug – it's an undocumented feature.", author: "Anonymous", link: null }
   ];
+  const $ = id => document.getElementById(id);
 
+  /* Every quote comes once, in random order, before one comes again */
   let left = [];
   function nextQuote() {
     if (!left.length) left = quotes.map((_, i) => i);
     const q = quotes[left.splice(Math.floor(Math.random() * left.length), 1)[0]];
-    document.getElementById('quote').textContent = q.text;
-    const author = document.getElementById('author');
-    author.textContent = q.link ? '' : q.author;
-    if (q.link) { const a = document.createElement('a'); a.href = q.link; a.textContent = q.author; author.append(a); }
-    const seen = document.getElementById('seen');
-    seen.max = quotes.length; seen.value = quotes.length - left.length;
+    $('quote').textContent = q.text;
+    $('author').textContent = q.link ? '' : q.author;
+    if (q.link) { const a = document.createElement('a'); a.href = q.link; a.textContent = q.author; $('author').append(a); }
+    $('seen').max = quotes.length; $('seen').value = quotes.length - left.length;
   }
-  document.getElementById('next').onclick = nextQuote;
+  $('next').onclick = nextQuote;
+  $('more').hidden = false;
   nextQuote();
+
+  /* First the code you scanned, then the town. The code stays until the picture is there. */
+  const code = document.querySelector('.code'), town = code.querySelector('img'), view = $('view');
+  if (!town.complete) { code.classList.add('loading'); town.onload = () => code.classList.remove('loading'); }
+  view.onclick = () => { const on = code.classList.toggle('plain'); view.textContent = on ? 'Show the town' : 'Show the code'; };
+  view.hidden = false;
 </script>
 </body>
 </html>
